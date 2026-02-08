@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine Vishu?</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #ffeef2;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* Floating Hearts */
+        .heart-bg {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 20px;
+            top: -10%;
+            user-select: none;
+            animation: fall linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        /* Music Button */
+        #musicToggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+            background: white;
+            border: 2px solid #ff4d6d;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            background: white;
+            padding: 3rem;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2);
+            z-index: 10;
+            max-width: 450px;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        img {
+            width: 220px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #d90429;
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        button.action-btn {
+            padding: 12px 30px;
+            font-size: 1.3rem;
+            border-radius: 15px;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s;
+            font-weight: bold;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+        }
+
+        #noBtn {
+            background-color: #8d99ae;
+            color: white;
+            position: absolute;
+        }
+
+        .hidden { display: none; }
+
+        .celebrate-text {
+            color: #ff4d6d;
+            font-size: 2.8rem;
+            margin: 0;
+            animation: pulse 0.8s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body>
+
+    <button id="musicToggle" onclick="toggleMusic()">🎵</button>
+
+    <audio id="bgMusic" loop>
+        <source src="chaudhary.mp3.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <div id="askSection">
+            <img src="besos.gif.gif" alt="Cute Bears">
+            <h1>Will you be my valentine Vishu??</h1>
+            <div class="buttons">
+                <button id="yesBtn" class="action-btn" onclick="celebrate()">Yes</button>
+                <button id="noBtn" class="action-btn">No</button>
+            </div>
+        </div>
+
+        <div id="celebrateSection" class="hidden">
+            <h1 class="celebrate-text">YAY! ❤️</h1>
+            <p style="font-size: 1.2rem; color: #555;">I love you so much, Vishu!</p>
+        </div>
+    </div>
+
+    <script>
+        const audio = document.getElementById('bgMusic');
+        const musicBtn = document.getElementById('musicToggle');
+
+        function toggleMusic() {
+            if (audio.paused) {
+                audio.play();
+                musicBtn.innerHTML = "⏸️";
+            } else {
+                audio.pause();
+                musicBtn.innerHTML = "🎵";
+            }
+        }
+
+        // Heart Background
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-bg');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+        setInterval(createHeart, 300);
+
+        // Runaway No Button
+        const noBtn = document.getElementById('noBtn');
+        noBtn.addEventListener('mouseover', () => {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        });
+
+        // Celebration
+        function celebrate() {
+            document.getElementById('askSection').classList.add('hidden');
+            document.getElementById('celebrateSection').classList.remove('hidden');
+            
+            // Confetti Cannon
+            var end = Date.now() + (5 * 1000);
+            (function frame() {
+              confetti({ particleCount: 3, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#ff4d6d', '#ff0000'] });
+              confetti({ particleCount: 3, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#ff4d6d', '#ff0000'] });
+              if (Date.now() < end) { requestAnimationFrame(frame); }
+            }());
+        }
+    </script>
+</body>
+</html>
